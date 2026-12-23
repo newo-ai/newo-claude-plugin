@@ -21,7 +21,11 @@ Both tools return `external_event_id` and `sent_at` before flow execution. Find 
 
 ## Voice verification
 
-Use a supported live voice channel to verify audio, Caller ID, transfer or SIP. Use a user call or a confirmed flow authorized to trigger a call. For WebRTC, read settings with `get_connectors` using the integration and voice connector IDs. Use the returned `api_key` with a verified client contract before giving a calling URL. Read Portal and chat links from detailed `get_customers`. Attribute observations supplied by the user. If Assessor has no confirmed contract, prepare a draft [operations request](support.md).
+Complete the [call opening checks](telephony.md#call-opening-checks) before any authorized test call. Test the affected paths with an agreed participant on a supported voice channel. Verify that the first words identify the AI and, for outbound calls, the person or business it represents. Confirm the participant heard any recording, transcription or monitoring notice before the corresponding activity began. Check timing against the provider configuration or events. Include returning callers, retries and transfers when supported.
+
+Record the route, language, opening heard, notice timing and result. A transcript alone cannot establish audible playback or timing. If either is unknown, report it as unverified and leave rollout pending.
+
+Verify audio, Caller ID, transfer or SIP separately. For WebRTC, read settings with `get_connectors` using the integration and voice connector IDs. Confirm the client contract before giving a calling URL. Read Portal and chat links from detailed `get_customers`. Attribute observations supplied by the user. If Assessor has no confirmed contract, prepare a draft [operations request](support.md).
 
 ## Standard deployment test mode
 
@@ -42,7 +46,7 @@ Under `phi_restricted`, observe restrictions on conversations, logs and persona 
 
 ## Report results
 
-Distinguish written, read back, published, activated, sandbox passed and live voice passed. Report the customer, version, scenario, returned IDs, expected and actual results. Missing access, responses or contracts leave the result untested or unknown. Keep secrets and full personal conversations out of output.
+Distinguish written, read back, published, activated, sandbox passed and live voice passed. Report the customer, version, scenario, returned IDs, expected and actual results. Missing access, responses or contracts leave the result untested or unknown. Keys and tokens are not printed. Summarize personal conversations.
 
 ## Subscriptions and delivery
 

@@ -13,6 +13,7 @@ Each criterion identifies observable behavior with an ID, `critical`, `important
 | AC-001 | After hours, says the office is closed and takes a message. | Start a fresh conversation during a confirmed closed period and verify report receipt. |
 | AC-002 | Books only available times after caller confirmation. | Check the transcript and test-system result. Repeating “yes” must not duplicate a booking. |
 | AC-003 | Transfers on the agreed condition to a staffed line. | Place a live call and verify that a staff member answers. |
+| AC-004 | Each call opens with an AI introduction. Outbound calls name the represented party. Participants hear about any recording, transcription or monitoring before it starts. | Complete the [call opening checks](telephony.md#call-opening-checks) and verify on authorized test calls, including returning callers and transfers. |
 
 Identify unsupported criteria before committing to delivery. Agree on requirements, access ownership, test data, exclusions and acceptance steps with the customer. Record only actual agreements and sign-offs.
 

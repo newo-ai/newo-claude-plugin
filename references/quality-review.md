@@ -8,6 +8,8 @@ Identify the customer, range, time zone and channels. Collect `list_sessions` pa
 
 Use server session IDs. One person can have multiple calls and channels. Use `get_session` for the latest 200 messages and `search_conversations` for relevant events and older acts. Acts are chronological within a page and `next_cursor` goes to earlier pages. Defaults to 182 days. Read available material when truncated and mark outcomes unknown when evidence is missing.
 
+For voice sessions, check the opening for AI identification, the represented party on outbound calls and any applicable participant notice. Flag omissions. If the opening or evidence of timing is unavailable, mark it unverified. A recording count alone cannot confirm that anyone heard the notice.
+
 For each session, identify intent, outcome (answer, booking, message, transfer or unresolved), fact errors, repeated questions, language, answer length, hours, transfers and knowledge gaps. Verify claimed bookings against criteria and system evidence.
 
 Report reviewed and available counts, period, exclusions, channel and outcome breakdown, a few successful examples, ranked issues, confirmed and suspected causes, and concrete fixes. Limit totals to the observed sample. Omit personal details and full transcripts from team reports.

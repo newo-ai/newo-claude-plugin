@@ -2,6 +2,14 @@
 
 Perform supported Newo operations through Customer MCP. Configure SIP on the connector using [integrations.md](integrations.md). External telephone systems remain under their operator's control.
 
+## Call opening checks
+
+1. Trace the selected number, connector and active handler. For an event, inspect the subscribed flows and downstream calls using `list_projects` and `read_project_version_files`. Check callbacks, retries, returning callers and each supported language. A single greeting setting may cover only inbound calls.
+2. Verify the first spoken words on each outbound path identify the AI and whom it represents, for example, “Hi, I’m an AI assistant calling on behalf of North Street Dental.” For inbound calls use an opening such as “Thanks for calling North Street Dental. I’m an AI assistant.” Use the actual name and the participant's language.
+3. Check which recording, transcription and monitoring features the agent, provider and any transfer destination use. The opening must tell participants which apply before they begin. Check that anyone joining later receives the applicable notice too. If a provider starts recording on connection, a later greeting is insufficient. Resolve the timing with the provider before proceeding.
+4. Read back the configured text and check where it plays. If the notice is absent, bypassed or unverified, report the affected route and keep the call or launch pending. Prepare an authorized correction in the relevant greeting or handler. Preserve unrelated settings.
+5. Once the configuration checks pass, use an authorized test destination for [voice verification](testing.md#voice-verification). Require a successful test of the affected route before rollout.
+
 ## Numbers and routing
 
 | Number | Source and purpose |
@@ -40,7 +48,7 @@ Prepare a draft provisioning or porting request marked “not sent.” Submissio
 
 ## Rollout
 
-1. **Readiness.** Verify critical criteria, customer acceptance, hours and time zone, destinations and reports. Check live environment settings and test-mode overrides.
+1. **Readiness.** Verify the [call opening](#call-opening-checks), critical criteria, customer acceptance, hours and time zone, destinations and reports. Check live environment settings and test-mode overrides.
 2. **After-hours pilot.** Confirm the agent states the office is closed and performs available actions. Route to on-call staff or take a message. Check report delivery. If bookings are simulated, disclose that the appointment is pending.
 3. **Live line.** Confirm the external route, test call, rollback and who ends the change window. Arrange rollback with the line owner.
 4. **Initial review.** Consider reviewing all calls from the first two or three nights. Fix issues and repeat tests. Scheduling automation requires its own setup.
@@ -50,4 +58,4 @@ Have the line owner restore the external rule for rollback. Restore connector or
 
 ## Browser calls
 
-Detailed `get_customers(customer_idn=...)` returns `portal_url` and `chat_urls` when available. For WebRTC, read `get_integrations(integration_idn="newo_voice")` and `get_connectors(customer_idn, integration_idn="newo_voice", connector_idn=...)`. Settings are on the voice connector. The provider can be `webrtc` and `webrtc_allowed_origins` specifies origins. Return the actual URL or parameters under a verified client contract. An `api_key` does not determine the frontend address. Use an existing confirmed flow for automated calls or Assessor, or prepare a developer request.
+Detailed `get_customers(customer_idn=...)` returns `portal_url` and `chat_urls` when available. For WebRTC, read `get_integrations(integration_idn="newo_voice")` and `get_connectors(customer_idn, integration_idn="newo_voice", connector_idn=...)`. Settings are on the voice connector. The provider can be `webrtc` and `webrtc_allowed_origins` specifies origins. Return a public calling URL only when confirmed by the client contract. Use an existing confirmed flow for automated calls or Assessor, or prepare a developer request.
