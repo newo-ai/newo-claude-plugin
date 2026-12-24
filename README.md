@@ -1,6 +1,14 @@
 # Newo Agent Builder
 
-Create, configure, test and launch AI receptionists and customer-service agents on the Newo platform from a conversation with Claude. The plugin pairs the Newo Customer MCP server with ten skills and three commands that tell Claude how to work with your Newo businesses safely: which tools to call, in what order, what to confirm with you first, and how to verify the result.
+Create, configure, test and launch Newo AI receptionists and customer service agents from Claude. The plugin connects to Newo Customer MCP and includes ten skills and three commands.
+
+## What people hear on a call
+
+Every outbound call must open with the agent saying it is an AI calling on behalf of the named person or business. On inbound calls, the agent must identify itself as AI in its greeting. Everyone on the call must be told about any recording, transcription or monitoring before it starts, including anyone who joins after a transfer.
+
+For example, an outbound agent that records and transcribes calls could say, “Hi, I’m an AI assistant calling on behalf of North Street Dental. This call will be recorded and transcribed for quality review.” The notice must match what the line actually does.
+
+Newo delivers the spoken greeting. The plugin instructs Claude to check the active call flow and the notice before triggering a call or enabling a live route. If either is missing or cannot be verified, Claude must explain the gap and leave that action pending. A sandbox chat cannot verify what someone hears on the phone.
 
 ## What it does
 
@@ -36,7 +44,9 @@ In claude.ai and Cowork, add the plugin, then connect the Newo connector from th
 
 The plugin contains only Markdown and JSON instructions. It runs no scripts or hooks on your computer and stores no data itself.
 
-Every operation goes to one place: the Newo Customer MCP server at `https://api.newo.ai/api/v1/customer-mcp`, using your own Newo sign-in. Claude sends the business details you work on, such as website or Google Maps links for research, agent settings, knowledge base topics, connector settings and sandbox test messages. For reviews, Claude reads conversations, sessions and logs that your account is allowed to see. Newo's servers fetch the links you provide; Claude does not send data to any other service. Data that your account marks as protected health information stays restricted, and the plugin does not try to work around that restriction.
+Claude uses your Newo sign-in to send requests to `https://api.newo.ai/api/v1/customer-mcp`. These can include business links, agent and connector settings, knowledge base topics and sandbox messages. Newo fetches the links you provide. Configured integrations can send data to other services.
+
+For reviews, Claude can read only the sessions, transcripts and logs your account is authorized to access. Session details can include a recording count. The count does not give Claude access to the audio or establish that participants heard a notice. Restrictions on protected health information apply throughout the review. Keys and tokens are not printed.
 
 Newo handles this data under its [Privacy Policy](https://newo.ai/privacy-policy) and [Terms of Service](https://newo.ai/terms-of-service).
 
@@ -44,7 +54,7 @@ Newo handles this data under its [Privacy Policy](https://newo.ai/privacy-policy
 
 - Creating a business in standard mode purchases a phone number. Claude confirms the source link with you before it creates one.
 - Starting a phone or SMS connector for the first time may purchase a number.
-- Agent events and subscriptions can place real calls or send SMS and email. Claude asks for your authorization before real calls, messages or changes to a live line.
+- `send_agent_event` and `send_global_agent_event` can trigger flows that place real calls or send SMS and email. Claude needs your authorization for real calls, messages and changes to a live line. Your authorization is separate from the notice people hear on the call.
 
 ## Support
 

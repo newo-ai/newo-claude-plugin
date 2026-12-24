@@ -28,7 +28,7 @@ Add confirmed holiday exceptions and distinguish office hours from around-the-cl
 
 Use `project_representative_agent_name` and `project_representative_agent_title` for identity. Primary language, additional languages and multilingual mode have separate attributes. Use `project_business_language_restricted_list` for business language restrictions.
 
-Configure voice and chat greetings separately. `project_representative_agent_voice_disclaimer_phrase` holds the AI or recording disclosure. Agree on the copy with the owner. The catalog includes separate recent and later returning-caller greetings. Use `project_business_name_phonetic` for pronunciation and make sure the greeting contains the business name it replaces.
+Configure voice and chat greetings separately. Where supported, use `project_representative_agent_voice_disclaimer_phrase` for the spoken AI introduction and any recording, transcription or monitoring notice. Agree on accurate wording with the owner. Check the outbound handler separately for the AI introduction and the name of the person or business it represents. Apply the [call opening checks](telephony.md#call-opening-checks) to new and returning callers. Use `project_business_name_phonetic` for pronunciation and make sure the greeting contains the business name it replaces.
 
 `project_representative_agent_voice_speaking_style` and `project_representative_agent_chat_speaking_style` govern tone and pace. Use separate formatting and verbosity fields for layout and answer length. Use the relevant business attributes for menus, prices and booking rules. See [integrations.md](integrations.md) for voice, model and recognition.
 

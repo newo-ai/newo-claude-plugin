@@ -15,6 +15,10 @@ Writing or editing Guidance code is prohibited. If a request requires changing e
 - Use the authorization and scope already provided. Show the specific changes. Ask only when the target or impact remains unresolved. Real calls, messages and changes to a live line require corresponding authorization. Support requests can be drafted. Ticket submission and tracking are unavailable.
 - Explain results plainly to an owner and show relevant parameters to a technical user. State any part you could not complete.
 
+## Calls and participant notices
+
+Before sending an event, activating a version or enabling a route that can place or answer calls, inspect the affected flows and apply the [call opening checks](telephony.md#call-opening-checks). Every outbound call must start with the AI identifying itself and naming the person or business it represents. Inbound greetings must identify the AI. Tell all participants about any recording, transcription or monitoring before it begins. If the flow or notice cannot be verified, explain the gap and leave the call or rollout pending. You can still prepare a draft or run a sandbox chat.
+
 ## Writes and verification
 
 Use `search_customer_attributes` to find fields, `get_customer_attribute` to read their full values and metadata, and `set_customer_attribute_value` to change the string value of an existing field. Persona tools take `persona_id`. Project attributes live in version files and follow [project-attributes.md](project-attributes.md). There is no universal scope parameter. Customer values save immediately and initialization needs depend on how NAF reads them. Read the affected value first and retain the previous value in the current context. Multiple writes can complete partially. Plan for separate writes without assuming a transaction or server backup.
@@ -25,7 +29,7 @@ Read back changes and test behavior in a fresh conversation. `publish_project_ve
 
 ## Data handling
 
-Use the exact connector `api_key`, when required for an agreed action such as WebRTC setup, with the authorized user. Keep it out of public reports and plugin files. For passwords, third-party tokens and private keys, report only whether they are configured. Use a secure input mechanism when the connection supports one. Never write masked values as secrets. Keep business and conversation data out of the installed plugin.
+Keys and tokens are not printed. Use a secure input mechanism for credentials. Never write masked values as secrets. Do not save business or conversation data in plugin files. Explain the tools used, the actions taken and their effects.
 
 `send_message` works only in the sandbox. `send_agent_event` raises an event from `actor_id`. Use `send_global_agent_event` on an explicit request for a global event. Subscriptions can trigger real calls, SMS or email. Track asynchronous execution by `external_event_id`.
 

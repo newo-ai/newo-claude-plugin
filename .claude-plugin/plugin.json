@@ -1,8 +1,8 @@
 {
   "name": "newo-agent-builder",
   "displayName": "Newo Agent Builder",
-  "version": "0.9.10",
-  "description": "Create, configure, develop, test and launch Newo agents through Customer MCP. Develop Python WASM skills and connect external MCP servers.",
+  "version": "0.9.11",
+  "description": "Build and test Newo agents. Outbound calls must start by saying an AI is calling on your behalf and disclosing any recording.",
   "author": {
     "name": "Newo.ai",
     "email": "support@newo.ai",
@@ -17,7 +17,6 @@
     "agents",
     "telephony"
   ],
-  "icon": "./assets/icon.png",
   "documentationUrl": "https://help.newo.ai/en/collections/17890660-support",
   "supportUrl": "https://help.newo.ai/en/collections/17890660-support",
   "privacyPolicyUrl": "https://newo.ai/privacy-policy",
@@ -25,8 +24,7 @@
   "metadata": {
     "category": "Developer Tools",
     "brandColor": "#145B64",
-    "logo": "./assets/logo.png",
-    "longDescription": "Ten skills cover agent creation, configuration, Python WASM development, knowledge, integrations, sandbox testing, diagnostics and rollout. The development guide covers event handlers, SDK actions, and migration from legacy code. The external MCP skill configures a customer connector and, for OAuth2, creates a local project for authorization and result events. Uses the user's language and defaults to English. For support, contact support@newo.ai.",
+    "longDescription": "Create, configure and launch Newo voice and chat agents, develop Python WASM skills and connect external MCP servers. The plugin requires the AI to introduce itself at the start of each call and name the person or business it represents on outbound calls. Participants must be told before recording, transcription or monitoring begins. Reviews use only sessions, transcripts and logs your account can access. For support, contact support@newo.ai.",
     "executionPolicy": "customer_mcp_only"
   }
 }

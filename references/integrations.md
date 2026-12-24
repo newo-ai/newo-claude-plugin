@@ -4,7 +4,7 @@ Use Customer MCP for all actions. Start with `get_integrations`. Without a filte
 
 ## Connector
 
-1. Read `connector_settings` with `get_integrations(integration_idn)`. `get_connectors(customer_idn)` lists integrations in use. With `integration_idn` it returns connectors, statuses and connection keys. Adding `connector_idn` returns setting values. Use any returned `api_key` only for authorized setup under [operations.md](operations.md). A connector filter requires an integration filter.
+1. Read `connector_settings` with `get_integrations(integration_idn)`. `get_connectors(customer_idn)` lists integrations in use. With `integration_idn` it returns connectors and statuses. Adding `connector_idn` returns setting values. A connector filter requires an integration filter.
 2. Match the value to `get_integrations(integration_idn)` metadata. If a NAF attribute controls it, edit that attribute using [configuration.md](configuration.md). Otherwise use `update_connector`.
 3. Pass **only changed settings** in `update_connector.settings`. Verify their IDNs, types, constraints and dependencies against `connector_settings`. Read and retain the original values for those fields. Omitted fields keep their values. Exclude read-only fields and masked secrets. Phone and SMS connector updates go to the provider immediately.
 4. `create_connector` takes the customer, integration, a new connector IDN and title. Settings are optional. A new connector starts stopped. After a timeout, read the list before retrying.
@@ -22,7 +22,7 @@ Use `delete_connector` with the exact `customer_idn`, `integration_idn` and `con
 
 Settings can originate in `project_attributes_setting_voice_integration_service_voice_mode`, `project_attributes_setting_voice_integration_service_voice_to_voice_provider`, provider-specific voice fields, `project_attributes_setting_common_phone_numbers` and `project_attributes_setting_voice_integration_service_bypass_phone_number`. Read the actual fields and metadata before writing.
 
-Change SIP and its authorization using declared connector settings. Read the agent number, `portal_url` and `chat_urls` with `get_customers(customer_idn=...)`. Forwarding and porting are external procedures. `send_message` tests the sandbox only. For WebRTC read `get_connectors(customer_idn, integration_idn="newo_voice", connector_idn=...)`. Return the actual address or parameters according to the client contract. A connector key alone cannot establish a frontend URL. Use a confirmed handler for automated calls or Assessor. See [telephony.md](telephony.md).
+Change SIP and its authorization using declared connector settings. Read the agent number, `portal_url` and `chat_urls` with `get_customers(customer_idn=...)`. Forwarding and porting are external procedures. `send_message` tests the sandbox only. For WebRTC read `get_connectors(customer_idn, integration_idn="newo_voice", connector_idn=...)`. Return the actual address or parameters according to the client contract. Use a confirmed handler for automated calls or Assessor. See [telephony.md](telephony.md).
 
 ## Outgoing webhooks
 
@@ -38,4 +38,4 @@ Change SIP and its authorization using declared connector settings. Read the age
 
 ## Agent actions
 
-Use [agent-mcp-client.md](agent-mcp-client.md) for external MCP and OAuth and [business-integrations.md](business-integrations.md) for CRM, calendars, booking and `project_attributes_settings_platform_tools`. Use existing commands and handlers. `send_agent_event` raises an event from `actor_id` on the actor's connector. Use `send_global_agent_event` with integration and connector on explicit request for a global event. Both can cause real calls, SMS or email. Match logs by `external_event_id` and acts from `sent_at`.
+Use [agent-mcp-client.md](agent-mcp-client.md) for external MCP and OAuth and [business-integrations.md](business-integrations.md) for CRM, calendars, booking and `project_attributes_settings_platform_tools`. Use existing commands and handlers. `send_agent_event` raises an event from `actor_id` on the actor's connector. Use `send_global_agent_event` with integration and connector on explicit request for a global event. Both can cause real calls, SMS or email. For calls, verify the [AI introduction and participant notices](telephony.md#call-opening-checks) before sending the event. Match logs by `external_event_id` and acts from `sent_at`.

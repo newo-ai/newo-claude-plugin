@@ -4,7 +4,7 @@ The plugin uses the `newo` server configured in `.mcp.json` at the package root.
 
 ## Sign in
 
-The host handles OAuth. The current configuration uses a preregistered public client with no client secret, proof key for code exchange and scopes `openid offline_access`. The client identifier and the fixed callback port ship with the server configuration. The user still signs in to Newo. Keep passwords, cookies, tokens and secrets out of chat and tool arguments.
+The host handles OAuth. The current configuration uses a preregistered public client with no client secret, proof key for code exchange and scopes `openid offline_access`. The client identifier and the fixed callback port ship with the server configuration. The user still signs in to Newo. Enter credentials only on the sign-in page. Keys and tokens are not printed.
 
 For a first connection, choose Connect and sign in on the page opened by the host. The application administrator must allow the exact callback displayed for that connection. A different local client's callback does not apply. If the redirect fails, have the allowlist corrected with the exact callback from the host and keep OAuth enabled.
 

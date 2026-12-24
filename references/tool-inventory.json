@@ -4,12 +4,12 @@
   "execution_policy": "customer_mcp_only",
   "live_catalog_verified": true,
   "catalog_source": {
-    "file": "tools-list.json",
-    "sha256": "a149ae87cd4e7a700d3ef24fa542e144305462eefd7620d0090b112d0e02e5bd",
-    "fetched_at": "2026-11-19T21:43:42.724973+00:00",
+    "file": "live-catalog.json",
+    "sha256": "f5fdeb6f1f2b4e937b98f6a9720a88bc19bc4bee2522cfa6d547b59886c2967c",
+    "fetched_at": "2026-12-23T07:49:26.487376+00:00",
     "server": {
       "name": "Newo",
-      "version": "1.30.0"
+      "url": "https://api.newo.ai/api/v1/customer-mcp"
     },
     "tool_count": 57,
     "basis": "fresh_configured_customer_mcp_client_discovery",
@@ -1271,7 +1271,6 @@
         "idn",
         "title",
         "status",
-        "api_key",
         "settings"
       ],
       "annotations": {
@@ -1320,7 +1319,6 @@
         "idn",
         "title",
         "status",
-        "api_key",
         "settings"
       ],
       "annotations": {
@@ -1369,7 +1367,6 @@
         "idn",
         "title",
         "status",
-        "api_key",
         "settings"
       ],
       "annotations": {
@@ -1412,7 +1409,6 @@
         "idn",
         "title",
         "status",
-        "api_key",
         "settings"
       ],
       "annotations": {
@@ -1557,6 +1553,13 @@
           "name": "text",
           "type": "string",
           "required": true
+        },
+        {
+          "name": "event_idn",
+          "type": "string",
+          "required": false,
+          "default": "user_message",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
         },
         {
           "name": "actor_external_id",
@@ -3114,12 +3117,13 @@
     }
   ],
   "runtime_validation": {
-    "checked_on": "2026-11-20",
+    "checked_on": "2026-12-23",
     "basis": "fresh_mcp_catalog_via_configured_client",
     "tool_count": 57,
     "read_only_checks": [
       "MCP tool catalog discovery",
-      "Comparison of input and output schemas and tool annotations against the previous catalog"
+      "Comparison of tool names, input and output fields, required parameters and annotations",
+      "Review of tool and parameter descriptions for call notices and visibility instructions"
     ],
     "customer_mutations": "not_run",
     "customer_uat": "not_run",
@@ -3132,17 +3136,29 @@
     "activate_project_version": "Only customer_idn and project_version_id; no all/project_idn overload. Init event is project_publish_finish in current documentation; owner prose used project_publish_finished.",
     "create_incoming_webhook": "allowed_ips is stored but webhooks_service does not enforce it.",
     "set_customer_attribute_value": "Value is saved immediately; init-dependent effects depend on NAF code.",
-    "get_connectors": "Returned connector api_key is not automatically masked; distinguish it from external credentials. Filter integration_idn+connector_idn replaces a separate getter.",
+    "get_connectors": "Filter by integration_idn and connector_idn to read one connector. Keys and tokens are not printed.",
     "create_customer": "Before calling, keep only the newest customer IDN from page 1 with per 1. Standard creation starts a run and returns its state and any research steps. After an uncertain outcome, verify a candidate customer before retrying.",
     "update_connector": "Send only the changed settings. Omitted values stay unchanged. A targeted customer retest verified partial update and rollback with one field on the api integration and two WebRTC fields.",
     "list_sessions": "Results can be shortened. Restart pagination at page 1 with a smaller size if records are missing, then check unique session IDs against total for the same filters.",
-    "send_agent_event": "Actor event. Pass the actor UUID as actor_id. The actor determines the integration, connector, persona and session context.",
-    "send_global_agent_event": "Connector event without caller or session. Use only on an explicit request for a global event. OAuth2 init_mcp requires an actor event.",
+    "send_agent_event": "Actor event. Pass the actor UUID as actor_id. The actor determines the integration, connector, persona and session context. For outbound calls, first verify that the AI opens by identifying itself, naming the person or business it represents and announcing any recording, transcription or monitoring.",
+    "send_global_agent_event": "Connector event without caller or session. Use only on an explicit request for a global event. OAuth2 init_mcp requires an actor event. For outbound calls, first verify that the AI opens by identifying itself, naming the person or business it represents and announcing any recording, transcription or monitoring.",
     "get_run": "Poll the same run_id with after_step set to the last known step_count. Report only the new steps and retain the cursor when step_count is omitted.",
     "get_customers": "A detailed customer result includes portal_url. The current CustomerDto no longer declares billing_url.",
     "delete_connector": "Permanently deletes a stopped connector and its webhooks. Removing a phone or SMS connector can release its number. Use only within an explicitly authorized deletion."
   },
   "catalog_source_history": [
+    {
+      "file": "tools-list.json",
+      "sha256": "a149ae87cd4e7a700d3ef24fa542e144305462eefd7620d0090b112d0e02e5bd",
+      "fetched_at": "2026-11-19T21:43:42.724973+00:00",
+      "server": {
+        "name": "Newo",
+        "version": "1.30.0"
+      },
+      "tool_count": 57,
+      "basis": "fresh_configured_customer_mcp_client_discovery",
+      "current_connection_verified": true
+    },
     {
       "file": "tools-list.json",
       "sha256": "f2a5d4a5b03632edad35734bfc63bb33aedbd98dffdc08725fa5996ba9454f72",
@@ -3181,6 +3197,18 @@
     }
   ],
   "runtime_validation_history": [
+    {
+      "checked_on": "2026-11-20",
+      "basis": "fresh_mcp_catalog_via_configured_client",
+      "tool_count": 57,
+      "read_only_checks": [
+        "MCP tool catalog discovery",
+        "Comparison of input and output schemas and tool annotations against the previous catalog"
+      ],
+      "customer_mutations": "not_run",
+      "customer_uat": "not_run",
+      "scope": "Distribution template; customer-specific executions are recorded outside the package"
+    },
     {
       "checked_on": "2026-11-18",
       "basis": "fresh_mcp_catalog_via_configured_client",

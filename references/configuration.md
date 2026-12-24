@@ -1,6 +1,6 @@
 # Customer and persona attributes
 
-Use Customer MCP. Newo 1.30.0 has separate customer and persona tools. Their signatures have no universal `scope` or `project_idn` argument. Read project attributes in `project.yaml` or a referenced file and edit them through version files using [project-attributes.md](project-attributes.md).
+Use Customer MCP. Customer and persona attributes have separate tools. Their signatures have no universal `scope` or `project_idn` argument. Read project attributes in `project.yaml` or a referenced file and edit them through version files using [project-attributes.md](project-attributes.md).
 
 ## Find and read
 
@@ -20,7 +20,7 @@ For ordinary values, check for concurrent changes, write the original value and 
 
 ## Create and delete fields
 
-On request, `create_customer_attribute` takes the customer, `idn` and a string `value`. It supports `title`, `description`, `group`, `value_type` (`string`, `enum`, `bool`, `number` or `json`), `possible_values` and `is_hidden`. Duplicate IDNs are rejected. Confirm that the flow reads the new field before expecting behavior changes.
+On request, `create_customer_attribute` takes the customer, `idn` and a string `value`. It supports `title`, `description`, `group`, `value_type` (`string`, `enum`, `bool`, `number` or `json`), `possible_values` and `is_hidden`. For customer and persona attributes, `is_hidden` controls visibility in the Newo interface and defaults to false. Explain any requested visibility change to the user. Duplicate IDNs are rejected. Confirm that the flow reads the new field before expecting behavior changes.
 
 `delete_customer_attribute` deletes a field and returns its previous representation. Read-only fields are rejected. Use it only for an authorized deletion. External side effects have their own recovery procedures.
 

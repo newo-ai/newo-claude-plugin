@@ -1,8 +1,8 @@
 # Customer MCP tools
 
-The Newo 1.30.0 catalog contains 57 tools, including `delete_connector`. `send_agent_event` requires `actor_id`, and `send_global_agent_event` has a separate connector-scoped signature. See [tool-inventory.json](tool-inventory.json) for schemas and annotations. Check the current schema and access before calling.
+The Newo Customer MCP catalog contains 57 tools, including `delete_connector`. `send_agent_event` requires `actor_id`, and `send_global_agent_event` has a separate connector-scoped signature. See [tool-inventory.json](tool-inventory.json) for schemas and annotations. Check the current schema and access before calling.
 
-The inventory records exact parameters, types, defaults, enums and numeric constraints. Tables list required arguments first and optional arguments after the divider. Pass the selected customer wherever the signature requires it. There is no universal scope parameter.
+The inventory summarizes parameters, types, defaults and common constraints. Consult the live schema for nested and optional fields. Tables list required arguments first and optional arguments after the divider. Pass the selected customer wherever the signature requires it. There is no universal scope parameter.
 
 ## Customers and accounts
 
@@ -19,7 +19,7 @@ The inventory records exact parameters, types, defaults, enums and numeric const
 | Tool | Parameters | Contract and limits |
 | --- | --- | --- |
 | `list_sessions` | `customer_idn`; optional: `from_datetime`, `to_datetime`, `channel`, `is_test`, `is_lead`, `query`, `page`, `per` | Sessions newest first with time, channel, duration, outcome and summary. `per` supports up to 1000. |
-| `get_session` | `customer_idn`, `session_id` | One session and the most recent 200 user and agent messages. A message count gives no evidence about audio. |
+| `get_session` | `customer_idn`, `session_id` | Read an authorized session, its latest 200 messages and its recording count. The count provides neither audio nor proof of participant notice. |
 | `search_conversations` | `customer_idn`; optional: `session_id`, `from_datetime`, `to_datetime`, `query`, `flow_idn`, `skill_idn`, `event_names`, `turn_type`, `connector`, `user_persona_ids`, `user_actor_ids`, `cursor`, `limit` | Acts with events, arguments, actors and personas. Each page is oldest first and `next_cursor` goes back in time. Defaults to 182 days. `query` is case-sensitive. |
 | `search_logs` | `customer_idn`; optional: `from_datetime`, `to_datetime`, `levels`, `flow_idn`, `skill_idn`, `session_id`, `external_event_id`, `text`, `page`, `per` | Flow and skill logs, function calls, parameters and results. Usually newest first, or oldest first with `session_id`. Use `external_event_id` to trace an asynchronous run. |
 
@@ -49,7 +49,7 @@ The inventory records exact parameters, types, defaults, enums and numeric const
 | Tool | Parameters | Contract and limits |
 | --- | --- | --- |
 | `get_integrations` | None required; optional: `integration_idn` | General catalog. With `integration_idn`, return settings, types, required and read-only status, options, defaults, dependencies, events and commands. |
-| `get_connectors` | `customer_idn`; optional: `integration_idn`, `connector_idn` | An integration filter returns status and `api_key`. Adding a connector filter also returns settings. Use both filters for WebRTC settings on the voice connector. The returned `api_key` is usable as described in [operations.md](operations.md). |
+| `get_connectors` | `customer_idn`; optional: `integration_idn`, `connector_idn` | An integration filter returns connector status. Adding a connector filter also returns settings. Use both filters for WebRTC settings on the voice connector. |
 | `create_connector` | `customer_idn`, `integration_idn`, `connector_idn`, `title`; optional: `settings` | Create a stopped connector. Start it separately after checking for an equivalent existing connector. |
 | `update_connector` | `customer_idn`, `integration_idn`, `connector_idn`, `settings` | Send only changed fields. Omitted settings are preserved. Partial updates and rollback were verified on `api` and WebRTC. Phone and SMS connector writes go to their service immediately. See [integrations.md](integrations.md). |
 | `run_connector` | `customer_idn`, `integration_idn`, `connector_idn`; optional: `is_run` | `is_run=true` starts and `is_run=false` stops. Repeating the same state preserves it. The first start of a phone or SMS connector can purchase a number. |
@@ -59,9 +59,11 @@ The inventory records exact parameters, types, defaults, enums and numeric const
 
 | Tool | Parameters | Contract and limits |
 | --- | --- | --- |
-| `send_agent_event` | `customer_idn`, `actor_id`, `event_idn`; optional: `arguments`, `external_event_id` | Raise an event from an actor on their connector and in their session. Get the `actor_id` UUID from `get_persona`, `send_message` or an act's `user_actor_id`. Returns `external_event_id` and `sent_at` before flows execute. Can trigger real calls, SMS or email. |
-| `send_global_agent_event` | `customer_idn`, `integration_idn`, `connector_idn`, `event_idn`; optional: `arguments`, `external_event_id` | Raise a connector event without a caller or session on explicit request for a global event. Returns `external_event_id` and `sent_at` before flows execute. Can trigger real calls, SMS or email. |
-| `send_message` | `customer_idn`, `connector_idn`, `text`; optional: `actor_external_id`, `external_event_id` | Sandbox only. Omit `actor_external_id` for a new conversation or pass it to continue. Returns actor ID, actor external ID, event ID and `sent_at` before the reply. Read replies with `search_conversations`. |
+| `send_agent_event` | `customer_idn`, `actor_id`, `event_idn`; optional: `arguments`, `external_event_id` | Raise an event from an actor on their connector and in their session. Get the `actor_id` UUID from `get_persona`, `send_message` or an act's `user_actor_id`. Flows can place calls or send SMS or email. Before dialing, verify that the opening identifies the AI, names whom it calls for and discloses any recording, transcription or monitoring. |
+| `send_global_agent_event` | `customer_idn`, `integration_idn`, `connector_idn`, `event_idn`; optional: `arguments`, `external_event_id` | Raise a connector event without a caller or session on explicit request for a global event. Flows can place calls or send SMS or email. Before dialing, verify that the opening identifies the AI, names whom it calls for and discloses any recording, transcription or monitoring. |
+| `send_message` | `customer_idn`, `connector_idn`, `text`; optional: `actor_external_id`, `event_idn`, `external_event_id` | Sandbox only. The default event is `user_message`. Omit `actor_external_id` for a new conversation or pass it to continue. Returns actor ID, actor external ID, event ID and `sent_at` before the reply. Read replies with `search_conversations`. |
+
+Both event tools return `external_event_id` and `sent_at` before flows execute. Follow the [call opening checks](telephony.md#call-opening-checks) before triggering a call. A queued event does not establish that anyone heard the notice.
 
 ## Outgoing webhooks
 
@@ -130,7 +132,7 @@ The inventory records exact parameters, types, defaults, enums and numeric const
 
 ISO 8601 dates without offsets are treated as UTC. Use the date range arguments for each conversation, logging or usage tool. Handle `isError: true` even when the transport succeeds. If a write has an uncertain result, read back state first. Recreating a customer, topic or webhook can produce a duplicate.
 
-The server checks access on each request. Under `phi_restricted`, observe restrictions on conversations, logs and persona data. Creating, modifying or deleting outgoing webhooks is unavailable for customers with BAA. Keep third-party secrets and full conversations out of output. Use a returned connector `api_key` only for agreed setup under [operations.md](operations.md).
+The server checks access on each request. Under `phi_restricted`, observe restrictions on conversations, logs and persona data. Creating, modifying or deleting outgoing webhooks is unavailable for customers with BAA. Keys and tokens are not printed. Summarize conversations under the [operating rules](operations.md).
 
 For procedures, see [creation](creation.md), [attributes and personas](configuration.md), [AKB](knowledge.md), [connectors and webhooks](integrations.md), [sandbox and diagnostics](testing.md), [versions](versions.md) and [statistics and units](quality-review.md). See [catalog limitations](missing-tools.md) for unavailable operations.
 

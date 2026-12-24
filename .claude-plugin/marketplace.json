@@ -10,7 +10,7 @@
     {
       "name": "newo-agent-builder",
       "source": "./",
-      "description": "Create, configure, develop, test and launch Newo agents through Customer MCP. Develop Python WASM skills and connect external MCP servers.",
+      "description": "Build and test Newo agents. Outbound calls must start by saying an AI is calling on your behalf and disclosing any recording.",
       "category": "Developer Tools",
       "tags": [
         "newo",

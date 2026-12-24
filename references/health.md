@@ -11,6 +11,7 @@ Read the selected customer with `get_customers(customer_idn=...)`. Find fields w
 - Routing loops where escalation or bypass points to the agent number or a public number that forwards to it. Compare normalized numbers and the known route.
 - Transfers enabled with no staffed line in the selected window, missing destinations, or the wrong `full_number` or `short_code` format.
 - Voice enabled with a missing greeting or spoken template placeholders.
+- A call path skips the AI introduction, omits whom the AI calls for, or starts recording, transcription or monitoring before telling participants. Flag unknown coverage separately using the [call opening checks](telephony.md#call-opening-checks).
 - Booking or availability enabled without a destination, required schema or working connection.
 - A primary language on the restricted list or inconsistent business names in greetings.
 - Global test mode enabled for live service. Verify test number lists and the session's `session_test_mode` when persona access permits.
