@@ -15,7 +15,7 @@
     {
       "id": "access",
       "title": "OAuth connection and access recovery",
-      "skill": "skills/newo-connect/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-connect/SKILL.md",
       "reference": "references/connection.md",
       "tools": [
         "get_customers"
@@ -28,7 +28,7 @@
     {
       "id": "identity",
       "title": "Select an existing agent and customer",
-      "skill": "skills/newo-connect/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-connect/SKILL.md",
       "reference": "references/connection.md",
       "tools": [
         "get_customers"
@@ -41,7 +41,7 @@
     {
       "id": "create",
       "title": "Create a customer and track provisioning",
-      "skill": "skills/newo-agent-builder/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-agent-builder/SKILL.md",
       "reference": "references/creation.md",
       "tools": [
         "get_customers",
@@ -56,7 +56,7 @@
     {
       "id": "setup",
       "title": "Finish business setup",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/setup.md",
       "tools": [
         "search_customer_attributes",
@@ -70,7 +70,7 @@
     {
       "id": "hours",
       "title": "Hours, breaks, holidays and time zone",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/setup.md",
       "tools": [
         "search_customer_attributes",
@@ -84,7 +84,7 @@
     {
       "id": "languages",
       "title": "Languages, greetings, pronunciation and style",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/setup.md",
       "tools": [
         "search_customer_attributes",
@@ -98,7 +98,7 @@
     {
       "id": "prices",
       "title": "Catalog, pricing, restrictions, FAQs and offers",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/setup.md",
       "tools": [
         "search_customer_attributes",
@@ -112,7 +112,7 @@
     {
       "id": "reports",
       "title": "Staff report content, routing and delivery",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/setup.md",
       "tools": [
         "search_customer_attributes",
@@ -127,7 +127,7 @@
     {
       "id": "health",
       "title": "Health checks for contradictions, routing loops and gaps",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/health.md",
       "tools": [
         "search_customer_attributes",
@@ -142,7 +142,7 @@
     {
       "id": "scenarios",
       "title": "Scenarios using customer attributes and AKB within Workflow Builder limits",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/setup.md",
       "tools": [
         "search_customer_attributes",
@@ -160,7 +160,7 @@
     {
       "id": "restaurant",
       "title": "Restaurant menus, reservations, orders, groups and events",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -174,7 +174,7 @@
     {
       "id": "dental",
       "title": "Dental insurance, intake, appointments and urgent cases",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -188,7 +188,7 @@
     {
       "id": "beauty",
       "title": "Beauty and wellness services, specialists and bookings",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -202,7 +202,7 @@
     {
       "id": "cleaning",
       "title": "Cleaning frequency, service area, estimates and orders",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -216,7 +216,7 @@
     {
       "id": "home_service",
       "title": "Field service addresses, areas and urgency",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -230,7 +230,7 @@
     {
       "id": "catering",
       "title": "Catering request details and staff handoff",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -244,7 +244,7 @@
     {
       "id": "hospitality",
       "title": "Hotel reservations, group bookings and check-in",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -258,7 +258,7 @@
     {
       "id": "sales",
       "title": "Sales qualification, fallback and appointments",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -272,7 +272,7 @@
     {
       "id": "general",
       "title": "General business booking, transactions from links and follow-up",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/industry-guide.md",
       "tools": [
         "search_customer_attributes",
@@ -286,7 +286,7 @@
     {
       "id": "append_text",
       "title": "Append long-form materials through attributes",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "search_customer_attributes",
@@ -300,7 +300,7 @@
     {
       "id": "append_sites",
       "title": "Import web pages on the server and verify logs",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "search_customer_attributes",
@@ -314,7 +314,7 @@
     {
       "id": "knowledge_edit",
       "title": "Replace a specific AKB topic through creation and deletion",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "list_knowledge_base_topics",
@@ -330,7 +330,7 @@
     {
       "id": "akb_availability",
       "title": "Retrieve a new AKB topic from the next conversation without publication",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "create_knowledge_base_topic",
@@ -345,7 +345,7 @@
     {
       "id": "knowledge_answers",
       "title": "Diagnose an incorrect answer through conversations, attributes and logs",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "list_sessions",
@@ -365,7 +365,7 @@
     {
       "id": "source_modes",
       "title": "Inspect the knowledge source and diagnose connectivity",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "search_customer_attributes",
@@ -384,7 +384,7 @@
     {
       "id": "voice",
       "title": "Voice, model, STT, phone and browser channels",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/integrations.md",
       "tools": [
         "get_connectors",
@@ -401,7 +401,7 @@
     {
       "id": "connector",
       "title": "Create, update, start, stop or delete a connector",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/integrations.md",
       "tools": [
         "get_connectors",
@@ -418,7 +418,7 @@
     {
       "id": "calendar",
       "title": "Google Calendar and Cal.com through existing handlers",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/business-integrations.md",
       "tools": [
         "search_customer_attributes",
@@ -434,7 +434,7 @@
     {
       "id": "booking",
       "title": "Availability, booking, cancellation, rescheduling and deduplication",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/business-integrations.md",
       "tools": [
         "get_customer_attribute",
@@ -449,7 +449,7 @@
     {
       "id": "crm",
       "title": "CRM and session-ended webhook",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/business-integrations.md",
       "tools": [
         "search_customer_attributes",
@@ -464,7 +464,7 @@
     {
       "id": "messages",
       "title": "SMS and email settings and delivery evidence",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/business-integrations.md",
       "tools": [
         "search_customer_attributes",
@@ -484,7 +484,7 @@
     {
       "id": "conversation_tools",
       "title": "Configure in-conversation actions without writing code",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/business-integrations.md",
       "tools": [
         "get_customer_attribute",
@@ -497,7 +497,7 @@
     {
       "id": "mcp_connector",
       "title": "External MCP and dedicated OAuth2 initialization",
-      "skill": "skills/newo-external-mcp/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-external-mcp/SKILL.md",
       "reference": "references/agent-mcp-client.md",
       "tools": [
         "get_customers",
@@ -527,7 +527,7 @@
     {
       "id": "transfers",
       "title": "Scheduled transfers, extensions and loop prevention",
-      "skill": "skills/newo-launch/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-launch/SKILL.md",
       "reference": "references/telephony.md",
       "tools": [
         "search_customer_attributes",
@@ -542,7 +542,7 @@
     {
       "id": "sip",
       "title": "SIP configuration, inbound and outbound calls, RTP and registration",
-      "skill": "skills/newo-launch/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-launch/SKILL.md",
       "reference": "references/telephony.md",
       "tools": [
         "get_connectors",
@@ -556,7 +556,7 @@
     {
       "id": "line",
       "title": "Retain a phone number and configure external forwarding",
-      "skill": "skills/newo-launch/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-launch/SKILL.md",
       "reference": "references/telephony.md",
       "tools": [
         "get_customers",
@@ -569,7 +569,7 @@
     {
       "id": "number",
       "title": "Phone number information, connector startup and provisioning limits",
-      "skill": "skills/newo-launch/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-launch/SKILL.md",
       "reference": "references/telephony.md",
       "tools": [
         "get_customers",
@@ -584,7 +584,7 @@
     {
       "id": "launch",
       "title": "After-hours rollout, initial review and daytime operation",
-      "skill": "skills/newo-launch/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-launch/SKILL.md",
       "reference": "references/telephony.md",
       "tools": [
         "get_customer_attribute",
@@ -599,7 +599,7 @@
     {
       "id": "text_test",
       "title": "Repeatable text tests and regression",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/testing.md",
       "tools": [
         "get_integrations",
@@ -616,7 +616,7 @@
     {
       "id": "voice_test",
       "title": "WebRTC settings and live voice testing",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/testing.md",
       "tools": [
         "get_customers",
@@ -634,7 +634,7 @@
     {
       "id": "test_mode",
       "title": "Global, persona and project test modes",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/testing.md",
       "tools": [
         "search_customer_attributes",
@@ -655,7 +655,7 @@
     {
       "id": "assessor",
       "title": "Prepare Assessor scenarios and run them using a confirmed event contract",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/support.md",
       "tools": [
         "send_agent_event",
@@ -670,7 +670,7 @@
     {
       "id": "review",
       "title": "Review conversations by period, channel and outcome",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/quality-review.md",
       "tools": [
         "list_sessions",
@@ -684,7 +684,7 @@
     {
       "id": "debug",
       "title": "Diagnose and fix supported issues without programming",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/quality-review.md",
       "tools": [
         "search_customer_attributes",
@@ -700,7 +700,7 @@
     {
       "id": "session_statistics",
       "title": "Session counts, channels and outcomes over a period",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/quality-review.md",
       "tools": [
         "list_sessions",
@@ -714,7 +714,7 @@
     {
       "id": "unit_usage",
       "title": "Customer unit usage and remaining balance",
-      "skill": "skills/newo-quality/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-quality/SKILL.md",
       "reference": "references/quality-review.md",
       "tools": [
         "get_customer_usage"
@@ -726,7 +726,7 @@
     {
       "id": "requirements",
       "title": "Requirements, acceptance criteria and rollout scope",
-      "skill": "skills/newo-delivery/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-delivery/SKILL.md",
       "reference": "references/delivery.md",
       "tools": [
         "search_customer_attributes",
@@ -740,7 +740,7 @@
     {
       "id": "build_tracking",
       "title": "Map criteria to configuration and results",
-      "skill": "skills/newo-delivery/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-delivery/SKILL.md",
       "reference": "references/delivery.md",
       "tools": [
         "search_customer_attributes",
@@ -753,7 +753,7 @@
     {
       "id": "acceptance",
       "title": "Test report, UAT rounds and customer decision",
-      "skill": "skills/newo-delivery/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-delivery/SKILL.md",
       "reference": "references/delivery.md",
       "tools": [
         "get_session"
@@ -765,7 +765,7 @@
     {
       "id": "operate",
       "title": "Handoff, reviews, rollback and regression",
-      "skill": "skills/newo-delivery/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-delivery/SKILL.md",
       "reference": "references/delivery.md",
       "tools": [
         "list_sessions",
@@ -778,7 +778,7 @@
     {
       "id": "multi_customer",
       "title": "Partner and multi-branch rollout with a pilot",
-      "skill": "skills/newo-delivery/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-delivery/SKILL.md",
       "reference": "references/delivery.md",
       "tools": [
         "search_customer_attributes",
@@ -793,7 +793,7 @@
     {
       "id": "support",
       "title": "Draft a defect report, operations request or improvement proposal",
-      "skill": "skills/newo-delivery/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-delivery/SKILL.md",
       "reference": "references/support.md",
       "tools": [],
       "instruction_status": "documented",
@@ -803,7 +803,7 @@
     {
       "id": "version_apply",
       "title": "Registry-aware init and version application",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/versions.md",
       "tools": [
         "list_projects",
@@ -821,7 +821,7 @@
     {
       "id": "accounts",
       "title": "View customer accounts and roles",
-      "skill": "skills/newo-connect/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-connect/SKILL.md",
       "reference": "references/connection.md",
       "tools": [
         "list_customer_accounts"
@@ -833,7 +833,7 @@
     {
       "id": "unlink",
       "title": "Remove access for a specific account",
-      "skill": "skills/newo-connect/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-connect/SKILL.md",
       "reference": "references/connection.md",
       "tools": [
         "list_customer_accounts",
@@ -846,7 +846,7 @@
     {
       "id": "attribute_lifecycle",
       "title": "Create and delete customer attributes",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/configuration.md",
       "tools": [
         "search_customer_attributes",
@@ -861,7 +861,7 @@
     {
       "id": "personas",
       "title": "Read, create and delete user personas",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/configuration.md",
       "tools": [
         "get_persona",
@@ -875,7 +875,7 @@
     {
       "id": "persona_actors",
       "title": "Caller identities on connectors",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/configuration.md",
       "tools": [
         "get_persona",
@@ -889,7 +889,7 @@
     {
       "id": "persona_attributes",
       "title": "Search, read and update caller attributes",
-      "skill": "skills/newo-configure/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-configure/SKILL.md",
       "reference": "references/configuration.md",
       "tools": [
         "search_persona_attributes",
@@ -905,7 +905,7 @@
     {
       "id": "akb_search",
       "title": "List and semantically search AKB topics with fields_score",
-      "skill": "skills/newo-knowledge/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-knowledge/SKILL.md",
       "reference": "references/knowledge.md",
       "tools": [
         "list_projects",
@@ -920,7 +920,7 @@
     {
       "id": "incoming_webhooks",
       "title": "Incoming webhooks and api connector events",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/integrations.md",
       "tools": [
         "get_incoming_webhooks",
@@ -936,7 +936,7 @@
     {
       "id": "outgoing_webhooks",
       "title": "Outgoing command webhooks and BAA restrictions",
-      "skill": "skills/newo-integrations/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-integrations/SKILL.md",
       "reference": "references/integrations.md",
       "tools": [
         "get_outgoing_webhooks",
@@ -951,7 +951,7 @@
     {
       "id": "python_agent_development",
       "title": "Develop or migrate a Python WASM agent skill",
-      "skill": "skills/newo-develop/SKILL.md",
+      "skill": "plugins/newo-agent-builder/skills/newo-develop/SKILL.md",
       "reference": "references/agent-development.md",
       "tools": [
         "get_customers",

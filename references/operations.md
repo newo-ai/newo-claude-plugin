@@ -2,7 +2,7 @@
 
 Perform Newo operations through Customer MCP `newo`. The host handles sign-in. If a tool is unavailable, report the limitation and use only the supported Customer MCP route. Pass source URLs supplied by the user to supported tools. The server retrieves them.
 
-The plugin covers agent creation, configuration, knowledge, integrations, rollout, testing and support. For OAuth2 on an external MCP server, use the dedicated local project template in [newo-external-mcp](../skills/newo-external-mcp/SKILL.md). For targeted project attribute edits, use [project-attributes.md](project-attributes.md). For explicitly requested code changes, use [newo-develop](../skills/newo-develop/SKILL.md). Delete AKB topics, personas, actors, attributes or webhooks only within a request that authorizes the deletion.
+The plugin covers agent creation, configuration, knowledge, integrations, rollout, testing and support. For OAuth2 on an external MCP server, use the [dedicated local project template](agent-mcp-client.md#local-project-template). For targeted project attribute edits, use [project-attributes.md](project-attributes.md). For explicitly requested code changes, use [newo-develop](../plugins/newo-agent-builder/skills/newo-develop/SKILL.md). Delete AKB topics, personas, actors, attributes or webhooks only within a request that authorizes the deletion.
 
 Write all new code in Python. For new NAF skills set `runner_type: python_wasm`. Use NSL only to fix existing NSL or migrate existing Guidance code.
 

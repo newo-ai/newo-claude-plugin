@@ -10,4 +10,4 @@ A registry project can have an active module version ID with an empty list of lo
 
 SuperAgent arranges core NAF, extensions and integrations as distinct projects. Trace the owning project, agent, flow, subscription and skill in the active version. For requested code changes, use the [development guide](agent-development.md) and [Python action reference](python-actions.md). Runtime actions are called inside a skill. Customer MCP provides the separate customer configuration, file and version tools.
 
-[newo-external-mcp](../skills/newo-external-mcp/SKILL.md) provides a dedicated NAF project for external MCP OAuth2. Knowledge Studio is outside the catalog.
+[newo-external-mcp](../plugins/newo-agent-builder/skills/newo-external-mcp/SKILL.md) provides a dedicated NAF project for external MCP OAuth2. Knowledge Studio is outside the catalog.

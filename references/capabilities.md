@@ -1,6 +1,6 @@
 # Capabilities and verification evidence
 
-The plugin includes ten skills for 57 Customer MCP tools. Contracts draw on the Customer MCP schemas and annotations, owner clarifications and `customer_mcp_service` documentation. General integration metadata has been checked for the catalog, `mcp`, `newo_voice`, `email` and `newo_sms`. Customer tests are recorded separately.
+These repository guides document the ten skills and 57 Customer MCP tools. The installed plugin uses a shorter set of instructions and the connected server’s current tool schemas. Contracts draw on the Customer MCP schemas and annotations, owner clarifications and `customer_mcp_service` documentation. General integration metadata has been checked for the catalog, `mcp`, `newo_voice`, `email` and `newo_sms`. Customer tests are recorded separately.
 
 The [inventory](tool-inventory.json) records source snapshots, additional sources and runtime checks. The [matrix](use-cases.json) defines 63 scenarios, initially `not_run` pending acceptance on the selected test customer. Verify scope and authorization for each business.
 

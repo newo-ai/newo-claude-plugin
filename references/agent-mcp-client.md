@@ -1,6 +1,6 @@
 # External MCP for a Newo agent
 
-[newo-external-mcp](../skills/newo-external-mcp/SKILL.md) connects an external server through a Newo customer's connector. For OAuth2 it sets up a dedicated persona and actor and a local project with handlers for starting authorization and processing results.
+[newo-external-mcp](../plugins/newo-agent-builder/skills/newo-external-mcp/SKILL.md) connects an external server through a Newo customer's connector. For OAuth2 it sets up a dedicated persona and actor and a local project with handlers for starting authorization and processing results.
 
 This procedure draws on the Confluence pages “MCP Usage” (323944449, version 4), “MCP: tools & OAuth2” (615940100, version 5) and “Projects v2: Overview and Key Components” (506101766, version 2). Use the current Customer MCP schemas for creation and updates.
 

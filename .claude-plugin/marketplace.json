@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "newo-agent-builder",
-      "source": "./",
+      "source": "./plugins/newo-agent-builder",
       "description": "Build and test Newo agents. Outbound calls must start by saying an AI is calling on your behalf and disclosing any recording.",
       "category": "Developer Tools",
       "tags": [

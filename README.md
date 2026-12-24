@@ -1,65 +1,38 @@
 # Newo Agent Builder
 
-Create, configure, test and launch Newo AI receptionists and customer service agents from Claude. The plugin connects to Newo Customer MCP and includes ten skills and three commands.
+Build, configure, test and launch Newo voice and chat agents from Claude. The [plugin guide](plugins/newo-agent-builder/README.md) covers the ten skills, three commands, Newo sign-in, data access, AI caller identification and recording notices.
 
-## What people hear on a call
+## Install from this marketplace
 
-Every outbound call must open with the agent saying it is an AI calling on behalf of the named person or business. On inbound calls, the agent must identify itself as AI in its greeting. Everyone on the call must be told about any recording, transcription or monitoring before it starts, including anyone who joins after a transfer.
+In Claude Code, run the following commands.
 
-For example, an outbound agent that records and transcribes calls could say, “Hi, I’m an AI assistant calling on behalf of North Street Dental. This call will be recorded and transcribed for quality review.” The notice must match what the line actually does.
-
-Newo delivers the spoken greeting. The plugin instructs Claude to check the active call flow and the notice before triggering a call or enabling a live route. If either is missing or cannot be verified, Claude must explain the gap and leave that action pending. A sandbox chat cannot verify what someone hears on the phone.
-
-## What it does
-
-- **Create an agent.** Give Claude your website or Google Maps link. Newo researches the business, creates it with an AI agent and a phone number, and Claude reports the agent number and portal link when provisioning finishes.
-- **Configure.** Set business and persona attributes, languages, greetings, hours, transfers and reports, and run a health checkup of an existing agent.
-- **Knowledge base.** Read, search, add and replace knowledge base topics and check which facts the agent retrieves.
-- **Integrations and telephony.** Manage connectors, webhooks, voice and speech settings, SIP, call transfers and after-hours rollout.
-- **Test and review.** Chat with the agent in the sandbox, review recent conversations, sessions and logs, and propose improvements you can verify.
-- **Develop.** Write and review agent code and reusable Python WASM skills, and connect an external MCP server to an agent.
-- **Roll out.** Plan acceptance criteria, rollout steps and draft support requests.
-
-Commands: `/newo-agent-builder:build-agent`, `/newo-agent-builder:agent-checkup` and `/newo-agent-builder:review-conversations`. Skills load on their own when your request matches them.
-
-## Requirements
-
-You need a Newo account with access to at least one business, or permission to create one. Sign up or ask your Newo administrator at [newo.ai](https://newo.ai).
-
-## Install and sign in
-
-In Claude Code, install the plugin from this repository:
-
-```
-/plugin install newo-agent-builder --marketplace newo-ai/newo-claude-plugin
+```text
+/plugin marketplace add newo-ai/newo-claude-plugin
+/plugin install newo-agent-builder@newo
 ```
 
-On older versions of Claude Code, add the marketplace first with `/plugin marketplace add newo-ai/newo-claude-plugin`, then run `/plugin install newo-agent-builder@newo`.
+Open `/mcp`, choose Newo and sign in. The public OAuth client uses PKCE and local port 8765 for the callback. In claude.ai and Cowork, sign in through the plugin’s Connectors tab.
 
-Then run `/mcp`, select the `newo` server and choose to authenticate. Your browser opens the Newo sign-in page. Claude Code uses a public OAuth client with PKCE and the scopes `openid offline_access`, and receives the result on `http://localhost:8765/callback`, so port 8765 must be free during sign-in. No password, API key or client secret is stored in the plugin.
+## Repository layout
 
-In claude.ai and Cowork, add the plugin, then connect the Newo connector from the plugin's Connectors tab and sign in to Newo.
+- [plugins/newo-agent-builder](plugins/newo-agent-builder) is the complete installable plugin. Its skills use the connected Customer MCP schemas and the short guides included in that folder.
+- [Reference material](references/capabilities.md) includes the [tool inventory](references/tool-inventory.json), [attribute examples](references/attribute-catalog.json), [acceptance scenarios](references/use-cases.json), [Python SDK](references/python-actions.md), [development examples](references/agent-development.md) and [OAuth2 project template](references/agent-mcp-client.md). These resources are for maintainers. They are outside the distribution and the plugin does not fetch them.
+- The marketplace manifest and GitHub review ownership stay at the repository level.
 
-## Data and network access
+## Release a version
 
-The plugin contains only Markdown and JSON instructions. It runs no scripts or hooks on your computer and stores no data itself.
+Update the version in the plugin manifest and validate the working tree. Stage intended files before running the package check, which reads the Git index.
 
-Claude uses your Newo sign-in to send requests to `https://api.newo.ai/api/v1/customer-mcp`. These can include business links, agent and connector settings, knowledge base topics and sandbox messages. Newo fetches the links you provide. Configured integrations can send data to other services.
+```sh
+claude plugin validate --strict .
+claude plugin validate --strict --profile directory ./plugins/newo-agent-builder
+python3 tests/check_package.py
+```
 
-For reviews, Claude can read only the sessions, transcripts and logs your account is authorized to access. Session details can include a recording count. The count does not give Claude access to the audio or establish that participants heard a notice. Restrictions on protected health information apply throughout the review. Keys and tokens are not printed.
+The existing Claude Directory submission expects a plugin at the repository root. Publish only the committed plugin folder to the distribution branch. From the source commit for the release, run the following command.
 
-Newo handles this data under its [Privacy Policy](https://newo.ai/privacy-policy) and [Terms of Service](https://newo.ai/terms-of-service).
+```sh
+git subtree push --prefix=plugins/newo-agent-builder origin codex/claude-directory
+```
 
-## Actions with cost or live impact
-
-- Creating a business in standard mode purchases a phone number. Claude confirms the source link with you before it creates one.
-- Starting a phone or SMS connector for the first time may purchase a number.
-- `send_agent_event` and `send_global_agent_event` can trigger flows that place real calls or send SMS and email. Claude needs your authorization for real calls, messages and changes to a live line. Your authorization is separate from the notice people hear on the call.
-
-## Support
-
-Email support@newo.ai or visit the [Newo help center](https://help.newo.ai/en/collections/17890660-support).
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+In the developer portal, track `codex/claude-directory` with the plugin path left empty. The branch contains only the plugin. For marketplace installs, the repository’s marketplace manifest points directly to the same folder.

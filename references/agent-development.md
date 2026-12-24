@@ -1,6 +1,6 @@
 # Develop Newo agent code in Python
 
-Use this guide with [newo-develop](../skills/newo-develop/SKILL.md), the [operating rules](operations.md) and the [Python action reference](python-actions.md). Write new skills in Python with `runner_type: python_wasm`. Use NSL only to repair existing NSL or when the user chooses it for migration of existing Guidance. If the affected code is Guidance, tell the user it needs migration and offer Python or NSL. Migrate the affected code to the chosen language before implementing the change.
+Use this guide with [newo-develop](../plugins/newo-agent-builder/skills/newo-develop/SKILL.md), the [operating rules](operations.md) and the [Python action reference](python-actions.md). Write new skills in Python with `runner_type: python_wasm`. Use NSL only to repair existing NSL or when the user chooses it for migration of existing Guidance. If the affected code is Guidance, tell the user it needs migration and offer Python or NSL. Migrate the affected code to the chosen language before implementing the change.
 
 ## Locate the runtime code
 
