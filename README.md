@@ -15,32 +15,22 @@ Newo delivers the spoken greeting. The plugin instructs Claude to check the acti
 - **Create an agent.** Give Claude your website or Google Maps link. Newo researches the business, creates it with an AI agent and a phone number, and Claude reports the agent number and portal link when provisioning finishes.
 - **Configure.** Set business and persona attributes, languages, greetings, hours, transfers and reports, and run a health checkup of an existing agent.
 - **Knowledge base.** Read, search, add and replace knowledge base topics and check which facts the agent retrieves.
-- **Integrations and telephony.** Manage connectors, webhooks, voice and speech settings, SIP, call transfers and after-hours rollout.
+- **Integrations and telephony.** Manage connectors, webhooks, voice and speech preferences, SIP, call transfers and after-hours rollout.
 - **Test and review.** Chat with the agent in the sandbox, review recent conversations, sessions and logs, and propose improvements you can verify.
 - **Develop.** Write and review agent code and reusable Python WASM skills, and connect an external MCP server to an agent.
 - **Roll out.** Plan acceptance criteria, rollout steps and draft support requests.
 
-Available commands are `/newo-agent-builder:build-agent`, `/newo-agent-builder:agent-checkup` and `/newo-agent-builder:review-conversations`. Skills load on their own when your request matches them.
+The three commands are `build-agent`, `agent-checkup` and `review-conversations`. You can also describe your task in your own words.
 
-## Requirements
+## Newo access
 
-You need a Newo account with access to at least one business, or permission to create one. Sign up or ask your Newo administrator at [newo.ai](https://newo.ai).
-
-## Install and connect Newo
-
-In Claude Code, run the marketplace command.
-
-```text
-/plugin install newo-agent-builder --marketplace newo-ai/newo-claude-plugin
-```
-
-Open the MCP menu, select Newo and sign in through your browser. The OAuth callback uses local port 8765. In claude.ai or Cowork, open the plugin’s Connectors tab and sign in to Newo.
+You need a [Newo account](https://newo.ai) with access to a business or permission to create one. Newo sign-in is available in the MCP menu in Claude Code and the Connectors tab in Claude and Cowork. The OAuth callback uses local port 8765.
 
 ## Data and network access
 
-The plugin provides written instructions and a remote MCP connection. It runs no local scripts or hooks and stores no customer data itself.
+The plugin provides written instructions and a remote MCP connection. It runs no local code and stores no customer data itself.
 
-Claude uses your Newo sign-in to send requests to `https://api.newo.ai/api/v1/customer-mcp`. These can include business links, agent and connector settings, knowledge base topics and sandbox messages. Newo fetches the links you provide. Configured integrations can send data to other services.
+Claude uses your Newo sign-in to send requests to [Newo Customer MCP](https://api.newo.ai/api/v1/customer-mcp). These can include business links, agent and connector details, knowledge base topics and sandbox messages. Newo fetches the links you provide. Configured integrations can send data to other services.
 
 For reviews, Claude can read only the sessions, transcripts and logs your account is authorized to access. Session details can include a recording count. The count does not give Claude access to the audio or establish that participants heard a notice. Restrictions on protected health information apply throughout the review. Keys and tokens are not printed.
 

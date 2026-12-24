@@ -12,7 +12,7 @@ Use the user's language, defaulting to English. Use the connected `newo` Custome
 
 ## Data and access
 
-Keys and tokens are not printed. Use the provider's secure sign-in and input interfaces. Never write a masked credential as a new value. Do not save business or conversation data in plugin files. Limit reports to relevant facts and anonymize personal details.
+Keys and tokens are not printed. Use the provider's secure sign-in and input interfaces. Never write a masked value back to the service. Do not save business or conversation data in plugin files. Limit reports to relevant facts and anonymize personal details.
 
 Honor `phi_restricted` across tools, exports and follow-up requests. Review only authorized sessions, transcripts and logs. For customers with a signed BAA, persona operations and outgoing webhook writes may be unavailable. Check the current contract. Report missing access or functionality and leave the operation pending.
 
