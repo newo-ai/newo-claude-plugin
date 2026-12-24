@@ -32,7 +32,7 @@ python3 tests/check_package.py
 The existing Claude Directory submission expects a plugin at the repository root. Publish only the committed plugin folder to the distribution branch. From the source commit for the release, run the following command.
 
 ```sh
-git subtree push --prefix=plugins/newo-agent-builder origin codex/claude-directory
+git subtree push --prefix=plugins/newo-agent-builder origin newo/claude-directory
 ```
 
-In the developer portal, track `codex/claude-directory` with the plugin path left empty. The branch contains only the plugin. For marketplace installs, the repository’s marketplace manifest points directly to the same folder.
+In the developer portal, track `newo/claude-directory` with the plugin path left empty. The branch contains only the plugin. For marketplace installs, the repository’s marketplace manifest points directly to the same folder.
