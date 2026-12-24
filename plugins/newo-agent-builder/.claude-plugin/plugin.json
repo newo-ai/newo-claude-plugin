@@ -1,7 +1,7 @@
 {
   "name": "newo-agent-builder",
   "displayName": "Newo Agent Builder",
-  "version": "0.9.12",
+  "version": "0.9.13",
   "description": "Build and test Newo agents. Outbound calls must start by saying an AI is calling on your behalf and disclosing any recording.",
   "author": {
     "name": "Newo.ai",

@@ -1,6 +1,6 @@
 # Connect Customer MCP
 
-The plugin uses the `newo` server configured in `.mcp.json` at the package root. Perform all Newo operations through this Customer MCP. The bundled instructions are self-contained.
+Perform all Newo operations through the plugin’s `newo` Customer MCP server. The bundled instructions are self-contained.
 
 ## Sign in
 

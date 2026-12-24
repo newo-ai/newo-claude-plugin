@@ -5,6 +5,6 @@ argument-hint: "[website or Google Maps link]"
 
 Create and configure a Newo agent for my business.
 
-Business source: $ARGUMENTS
+Use the website or Google Maps link supplied with the request. Ask for the link if it is missing.
 
-Use the `newo-agent-builder` skill for creation and routing. If no Newo business is selected yet, start with `newo-connect`. Confirm the source link before calling `create_customer`, share research steps while the run is `running`, and report the agent number and portal link when provisioning finishes.
+Check account access using `newo-connect` and follow `newo-agent-builder` for business creation. Confirm the source link and authorization for the phone number purchase before using `create_customer`. Share research progress and report the agent number and portal link when provisioning finishes.

@@ -2,37 +2,18 @@
 
 Build, configure, test and launch Newo voice and chat agents from Claude. The [plugin guide](plugins/newo-agent-builder/README.md) covers the ten skills, three commands, Newo sign-in, data access, AI caller identification and recording notices.
 
-## Install from this marketplace
+## Newo access
 
-In Claude Code, run the following commands.
-
-```text
-/plugin marketplace add newo-ai/newo-claude-plugin
-/plugin install newo-agent-builder@newo
-```
-
-Open `/mcp`, choose Newo and sign in. The public OAuth client uses PKCE and local port 8765 for the callback. In claude.ai and Cowork, sign in through the plugin’s Connectors tab.
+Use your Newo account in the MCP menu in Claude Code or the Connectors tab in Claude and Cowork. The public OAuth client uses PKCE and local port 8765 for the callback.
 
 ## Repository layout
 
-- [plugins/newo-agent-builder](plugins/newo-agent-builder) is the complete installable plugin. Its skills use the connected Customer MCP schemas and the short guides included in that folder.
+- [plugins/newo-agent-builder](plugins/newo-agent-builder) contains the entire plugin. Its skills use the connected Customer MCP schemas and the short guides included in that folder.
 - [Reference material](references/capabilities.md) includes the [tool inventory](references/tool-inventory.json), [attribute examples](references/attribute-catalog.json), [acceptance scenarios](references/use-cases.json), [Python SDK](references/python-actions.md), [development examples](references/agent-development.md) and [OAuth2 project template](references/agent-mcp-client.md). These resources are for maintainers. They are outside the distribution and the plugin does not fetch them.
 - The marketplace manifest and GitHub review ownership stay at the repository level.
 
 ## Release a version
 
-Update the version in the plugin manifest and validate the working tree. Stage intended files before running the package check, which reads the Git index.
+Update the version in the plugin manifest. Use Claude’s strict validation for the marketplace and the directory profile for the plugin. Stage the release files before running the [package checks](tests/check_package.py), which read the Git index.
 
-```sh
-claude plugin validate --strict .
-claude plugin validate --strict --profile directory ./plugins/newo-agent-builder
-python3 tests/check_package.py
-```
-
-The existing Claude Directory submission expects a plugin at the repository root. Publish only the committed plugin folder to the distribution branch. From the source commit for the release, run the following command.
-
-```sh
-git subtree push --prefix=plugins/newo-agent-builder origin newo/claude-directory
-```
-
-In the developer portal, track `newo/claude-directory` with the plugin path left empty. The branch contains only the plugin. For marketplace installs, the repository’s marketplace manifest points directly to the same folder.
+Publish only the committed plugin folder to `newo/claude-directory`. Check that the branch root matches the plugin folder in the source commit. In the developer portal, track that branch with the plugin path left empty. The marketplace points to the same folder in the source repository.

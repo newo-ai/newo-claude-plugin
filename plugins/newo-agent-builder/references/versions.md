@@ -6,7 +6,7 @@ Use [operating rules](operations.md) for authorizations, data and call checks. R
 
 Read `list_projects` for the customer. Save `active_project_version_id`, `active_registry_module` and `registry_item`. A registry version can be absent from local versions. An unpinned module follows the latest published release, and the saved UUID describes the last activation. Match that UUID to the intended release and check access. A missing or unreadable version leaves the source unverified.
 
-Use `read_project_version_files` first for the tree, then with `path` for each file. Start at `project.yaml` and follow its includes. Check flow subscriptions, skill entries and affected consumers. The including file takes precedence. Replacing a list can affect other subscriptions.
+Use `read_project_version_files` first for the tree, then with `path` for each file. Read the project manifest and follow its includes. Check flow subscriptions, skill entries and affected consumers. The including file takes precedence. Replacing a list can affect other subscriptions.
 
 ## Project attributes
 

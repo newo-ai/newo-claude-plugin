@@ -1,24 +1,29 @@
 ---
 name: newo-external-mcp
-description: Connect an external MCP server to a Newo agent. Configure an mcp connector and, for OAuth2, create a dedicated actor and local project, send init_mcp and verify consent.
+description: Connect a Newo business to an external MCP service. Verify the connector, OAuth2 consent and access to the requested tools.
 ---
 
-# Connect an external MCP server to a Newo agent
+# External MCP connections
 
-Use the user's language, defaulting to English. Read the [operating rules](../../references/operations.md) and [version procedure](../../references/versions.md). Perform Newo operations through Customer MCP `newo`.
+Use the user's language, defaulting to English. Follow the [operating rules](../../references/operations.md). Use Newo Customer MCP for these operations.
 
-1. Identify the exact `customer_idn`. Confirm any missing server address and authorization type. For OAuth2, confirm any required scopes and who will provide consent. If the request includes agent behavior, confirm which tools it should use. Have the user enter secrets in the approved secure interface.
-2. Check current fields with `get_integrations(integration_idn="mcp")` and existing connectors with `get_connectors`. Verify the URL, authorization mode and scopes against the live schema. If interactive OAuth2 support or the required scopes cannot be confirmed, report the missing contract before creating a project. Reuse a compatible connector or create one with `create_connector`. For an existing connector, send only the agreed changes in `update_connector.settings`. Read back the settings. When asked to start the connection, start the selected connector if it is stopped with `run_connector`.
-3. For no authorization, headers or JWT, finish after configuring the connector and completing the agreed verification. The following steps apply to OAuth2.
-4. Create a dedicated persona using `create_persona` and add an actor using `add_persona_actor` with `integration_idn="mcp"` and the current MCP connector's `connector_idn`. Verify the binding and UUIDs with `get_persona`. Reuse the verified persona and actor for repeated runs of the project.
-5. Use `list_projects` to find the dedicated project or create it with `create_project`. Prepare a local Python WASM draft and follow the [version procedure](../../references/versions.md) to read it back and activate it when authorized. Subscribe `StartOAuth` directly to `init_mcp` on `mcp/<connector_idn>`. OAuth2 must run in the persona and actor context. Never start it via `project_publish_finish` (`project_publish_finished`) or `send_global_agent_event`.
-6. Call `send_agent_event` with `customer_idn`, the dedicated `actor_id` and `event_idn="init_mcp"`. `StartOAuth` checks the context and sends `oauth2_start` to the connector. Verify the command in `search_logs` by `external_event_id` and verify the actual `user_actor_id` and `user_persona_id` in `search_conversations`.
-7. Check `oauth2_link`, `oauth2_success` and `oauth2_error` for the selected connector. Share the consent link and expiry with the authorized user. After consent, verify `oauth2_success` or catalog access with `newo.mcp.get_tools`.
+## Verify the connection
 
-## OAuth2 handlers
+1. Confirm the business, server address, authorization method and permitted tools. For OAuth2, confirm the scopes and the person authorized to consent. Use the provider's secure interface for private values. Keys and tokens are not printed.
+2. Check the MCP integration with `get_integrations` and inspect existing connections with `get_connectors`. Verify the address, authorization method and scopes against the live schema. If interactive consent or a required scope is unavailable or unverified, explain the gap and pause.
+3. Reuse a compatible connector. For an agreed change, use `update_connector` with only the changed fields. Use `create_connector` for a new connection. Read back the result. If the user requested an active connection and the connector is stopped, use `run_connector` and check its status.
+4. For a public service, headers or JWT, verify the requested access and report the result. Only interactive OAuth2 needs the consent flow below.
 
-Use the [Python runtime guide](../../references/runtime.md). Bind all four event subscriptions to the selected MCP connector, with queued processing and explicit skill selection. Register a synchronous entry point for each handler. StartOAuth must check that the current actor ID, persona ID, integration and connector match the dedicated binding before sending `oauth2_start` through `newo.commands.send`. On a mismatch, stop and report the error. Use a separate result handler for the three OAuth2 outcome events. It only records an execution marker.
+## Bind OAuth2 to the intended user
 
-Read the outcome events from `sent_at` on the same connector. Match the attempt and actor even if the result has its own event ID. A link with `authorization_url` and `expires_at` means consent is pending. On error, summarize the code and cause. For a Python scenario, restrict `MCPTool.allowed_tools` to the agreed names. An omitted list allows all tools.
+- Use a dedicated persona and actor for this connector. Reuse a verified pair or use `create_persona` and `add_persona_actor` with the MCP integration and the selected connector IDN. Verify both UUIDs and the binding with `get_persona`.
+- Find the dedicated Newo project with `list_projects` or use `create_project` if needed. Follow the [version procedure](../../references/versions.md) for a Python WASM draft, read it back and activate it only when authorized.
+- Follow the [runtime guide](../../references/runtime.md). Bind four queued events to the selected connector with explicit skill selection and synchronous entry points. For `init_mcp`, verify the actor, persona, integration and connector before sending `oauth2_start` through the SDK. Stop and report any mismatch. A separate handler for `oauth2_link`, `oauth2_success` and `oauth2_error` records only an execution marker.
+- Restrict the project's MCP access to the approved tool names. Omitting the list permits every tool.
 
-If the outcome from creation, activation or `send_agent_event` is uncertain, read back state and events before retrying. Use `init_mcp` for reauthorization. Report the connector and project IDNs, the version UUID for OAuth2 and the confirmed authorization status. Include catalog verification if requested.
+## Verify consent
+
+1. For consent or renewal, use `send_agent_event` with the customer IDN, the dedicated actor UUID and the `init_mcp` event. Publication and global events lack the required actor context.
+2. Verify the request in `search_logs` by `external_event_id`. In `search_conversations`, check `user_actor_id` and `user_persona_id`. Match results from `sent_at` to the same connector, actor and attempt, even if the result has a different event ID.
+3. Share the consent link and expiry only with the authorized person. A link means consent is pending. Verify success through the corresponding event or confirmed catalog access. On error, report the code and cause.
+4. If a result is uncertain, check saved state and events before retrying. Report the connector and project IDNs, version UUID, consent status and any verified catalog access.

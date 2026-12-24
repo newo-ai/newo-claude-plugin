@@ -2,7 +2,7 @@
 
 ## Connector
 
-1. Use `get_integrations` with the integration IDN to check field IDs, types, dependencies, supported commands and events. Use `get_connectors` with integration and connector IDNs for current values. Verify the action's source attribute before changing a derived setting.
+1. Use `get_integrations` with the integration IDN to check field IDs, types, dependencies, supported commands and events. Use `get_connectors` with integration and connector IDNs for current values. Verify the action's source attribute before changing a derived value.
 2. Check for an existing connector before `create_connector`. New connectors start stopped. Use `update_connector` only for the agreed writable changes, preserving omitted values. Read back and compare with the original. For rollback, verify there were no competing changes and restore the affected fields only.
 3. Starting or stopping uses `run_connector` with `is_run`. Phone or SMS setup may purchase a number. Updates can reach the provider immediately. Confirm status and independently test the intended outcome. Apply the [call checks](telephony.md#call-opening-checks) before enabling voice.
 

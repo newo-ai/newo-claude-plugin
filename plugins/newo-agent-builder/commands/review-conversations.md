@@ -3,8 +3,6 @@ description: Review recent conversations and suggest verifiable improvements
 argument-hint: "[customer IDN and time range]"
 ---
 
-Review last week's conversations and suggest improvements I can verify.
+Review conversations for the requested customer and period. Use the selected business and last week as defaults. Clarify any ambiguity about the business.
 
-Scope: $ARGUMENTS
-
-Use the `newo-quality` skill for sessions, acts, logs and unit usage. Set the time range and time zone explicitly, separate evidence from hypotheses, and state which improvement each proposal would be verified by.
+Use the `newo-quality` skill for sessions, acts, logs and unit usage. State the time range and time zone, separate evidence from hypotheses and explain how to verify each proposed improvement.
